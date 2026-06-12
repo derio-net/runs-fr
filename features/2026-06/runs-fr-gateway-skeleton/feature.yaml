@@ -1,0 +1,9 @@
+fr_schema: 1
+base: d493860addab3b6f9f4ef8dd65c953e51e2487b2
+heads:
+- 6b4453fface45608f32503dded7c4b2efbbe7099
+formerly:
+  features:
+  - 2026-06-07--agents--k8s-native-runs
+  plans:
+    runs-fr-gateway-skeleton: 2026-06-08-runs-fr-gateway-skeleton
