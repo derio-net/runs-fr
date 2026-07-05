@@ -1,0 +1,9 @@
+fr_schema: 1
+base: 8ae3536d4f79a2e08a2d8017951d0da814f52fd8
+heads:
+- 96bf88c6c2be8141d5b41181ee5680172bfa4e71
+formerly:
+  features:
+  - 2026-07-05-runs-fr-live-attach
+  plans:
+    local-backend: 2026-07-05-local-backend
