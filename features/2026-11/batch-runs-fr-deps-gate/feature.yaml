@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/batch-runs-fr-deps-gate
+base: 5f09aa54b898217a6ff1f4ad045f0c5ba6f4fccf
+heads:
+- 290e035c3570fa2d353da9053e0a00327f9765d6
+formerly:
+  features:
+  - feat__batch-runs-fr-deps-gate
+  - 2026-11-15-runs-fr-deps-gate
+  spec: 2026-11-15-runs-fr-deps-gate
+  plans:
+    runs-fr-deps-gate: 2026-11-15-runs-fr-deps-gate
+  runs:
+    batch-runs-fr-deps-gate: 2026-11-15-feat-batch-runs-fr-deps-gate
+  acceptance_merged: 290e035c3570fa2d353da9053e0a00327f9765d6
+  merge_records:
+  - base: 5f09aa54b898217a6ff1f4ad045f0c5ba6f4fccf
+    heads:
+    - 290e035c3570fa2d353da9053e0a00327f9765d6
+    merged: 290e035c3570fa2d353da9053e0a00327f9765d6
