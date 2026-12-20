@@ -1,0 +1,18 @@
+fr_schema: 1
+branch: chore/archive-2026-11-15-runs-fr-deps-gate
+base: 5f09aa54b898217a6ff1f4ad045f0c5ba6f4fccf
+heads:
+- 290e035c3570fa2d353da9053e0a00327f9765d6
+formerly:
+  features:
+  - chore__archive-2026-11-15-runs-fr-deps-gate
+  - debug-2026-12-20-runs-fr-go-patches
+  runs:
+    archive-2026-11-15-runs-fr-deps-gate: 2026-12-20-chore-archive-2026-11-15-runs-fr-deps-gate
+  debug:
+    runs-fr-go-patches: 2026-12-20-runs-fr-go-patches
+  merge_records:
+  - base: 5f09aa54b898217a6ff1f4ad045f0c5ba6f4fccf
+    heads:
+    - 290e035c3570fa2d353da9053e0a00327f9765d6
+    merged: 290e035c3570fa2d353da9053e0a00327f9765d6

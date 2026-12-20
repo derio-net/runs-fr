@@ -1,0 +1,25 @@
+schema_version: 13
+run: 2026-12-20-chore-archive-2026-11-15-runs-fr-deps-gate
+workflow: fr-debugging@1
+branch: chore/archive-2026-11-15-runs-fr-deps-gate
+started: '2026-12-20T19:09:09+00:00'
+cursor: review
+steps:
+  debug:
+    state: done
+    at: '2026-12-20T19:12:10+00:00'
+    emitted:
+      debug: docs/fr/journals/debug/2026-12-20-runs-fr-go-patches.md
+    units:
+      step/debug:
+        attempts:
+        - dispatched: '2026-12-20T19:09:23+00:00'
+          harness: omp
+          session: 01a293ee-0b90-7351-9f13-fa9aca4e73ce
+          returned: '2026-12-20T19:12:10+00:00'
+          outcome: done
+  review:
+    state: pending
+  deliver:
+    state: pending
+fr_version: 10.1.1
