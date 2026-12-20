@@ -10,3 +10,8 @@ GitHub Actions run 50663876339, job 156332517456, exited 3 at revision eaec1436b
 ### f80fb928a852 · hypothesis · Existing pins precede the fixed versions in CI
 
 Compare the module pins and the CI toolchain source with the published fixes, not the artifact-only PR changes.
+
+<!-- fr:journal kind=root-cause scope=debug id=0f3dffc19033 created=2026-12-20T19:09:55+00:00 -->
+### 0f3dffc19033 · root-cause · CI uses the module toolchain and indirect network dependency
+
+Both setup-go steps use go.mod. The report calls for Go 1.27.5 instead of 1.27.4 and golang.org/x/net v0.64.0 instead of v0.62.0. Preserve the supported Go minor and Docker stage.
