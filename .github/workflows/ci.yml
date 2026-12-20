@@ -71,9 +71,9 @@ jobs:
         with:
           persist-credentials: false
 
-      # setup-go@v5 installs the go directive's version (1.27.0); go then
-      # fetches go.mod's toolchain (go1.27.4) itself (GOTOOLCHAIN=auto), so the
-      # scan runs on the toolchain line. setup-go v6 reads `toolchain` directly
+      # setup-go@v5 installs the go directive's version; Go then fetches
+      # the toolchain pinned in go.mod (GOTOOLCHAIN=auto) for the scan.
+      # setup-go v6 reads `toolchain` directly
       # — left to Renovate's first github-actions PR (spec R10).
       - uses: actions/setup-go@v5
         with:
