@@ -15,3 +15,8 @@ Compare the module pins and the CI toolchain source with the published fixes, no
 ### 0f3dffc19033 · root-cause · CI uses the module toolchain and indirect network dependency
 
 Both setup-go steps use go.mod. The report calls for Go 1.27.5 instead of 1.27.4 and golang.org/x/net v0.64.0 instead of v0.62.0. Preserve the supported Go minor and Docker stage.
+
+<!-- fr:journal kind=finding scope=debug id=5334c5b9f474 created=2026-12-20T19:12:04+00:00 state=fixed -->
+### 5334c5b9f474 · finding [fixed] · Update Go and x/net without weakening the dependency gate
+
+7bf5ca9a1f uses Go 1.27.5 and x/net v0.64.0. The mutation tests read the active patch from go.mod. go mod tidy -diff, go mod verify, formatting and go test ./test/pins ./internal/server ./internal/kube passed. The existing CI job remains the check for the reported dependency failure.
