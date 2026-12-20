@@ -1,0 +1,14 @@
+schema_version: 13
+run: 2026-12-20-chore-archive-2026-11-15-runs-fr-deps-gate
+workflow: fr-debugging@1
+branch: chore/archive-2026-11-15-runs-fr-deps-gate
+started: '2026-12-20T19:09:09+00:00'
+cursor: debug
+steps:
+  debug:
+    state: pending
+  review:
+    state: pending
+  deliver:
+    state: pending
+fr_version: 10.1.1
