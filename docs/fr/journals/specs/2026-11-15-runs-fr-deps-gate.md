@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=4 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-15-runs-fr-deps-gate
 
 <!-- fr:journal kind=discovery scope=spec id=operator-brief created=2026-11-15T07:03:15+00:00 input=true -->

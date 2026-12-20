@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v5
       - name: Install fr
-        run: uv tool install "git+https://github.com/derio-net/super-fr@main#subdirectory=packages/fr"
+        run: uv tool install "git+https://github.com/derio-net/super-fr@84cd97b917317e2b7738868fa4006a17c2c0976b#subdirectory=packages/fr"  # v10.1.1
       - name: Check matrix (gate — failing rows fail here)
         run: fr acceptance check
       - name: Write Actions summary (branch / PR / main)
@@ -92,7 +92,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@v5
       - name: Install fr
-        run: uv tool install "git+https://github.com/derio-net/super-fr@main#subdirectory=packages/fr"
+        run: uv tool install "git+https://github.com/derio-net/super-fr@84cd97b917317e2b7738868fa4006a17c2c0976b#subdirectory=packages/fr"  # v10.1.1
       - name: Re-check that Pages is no wider than the repo
         id: visibility
         env:
@@ -145,7 +145,7 @@ jobs:
           token: ${{ secrets.FR_DEBT_TOKEN || github.token }}
       - uses: astral-sh/setup-uv@v5
       - name: Install fr
-        run: uv tool install "git+https://github.com/derio-net/super-fr@main#subdirectory=packages/fr"
+        run: uv tool install "git+https://github.com/derio-net/super-fr@84cd97b917317e2b7738868fa4006a17c2c0976b#subdirectory=packages/fr"  # v10.1.1
       - name: Technical debt issue (weekly)
         env:
           GH_TOKEN: ${{ github.token }}

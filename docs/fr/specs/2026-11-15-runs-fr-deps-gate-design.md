@@ -1,3 +1,6 @@
+---
+fr_schema: 4
+---
 # runs-fr: supported Go toolchain, govulncheck gate, dependency bot
 
 Batch `runs-fr-deps-gate` — derio-net/runs-fr#31, #32, #37, one PR.
@@ -33,17 +36,19 @@ The derio-net org has the Renovate GitHub app installed (frank's
 
 ## Requirements
 
-R1. `go.mod` declares `go 1.27.0` and `toolchain go1.27.4`; the Dockerfile build stage uses `golang:1.27-alpine`; `ci.yml` reads the Go version from `go.mod` (`go-version-file: go.mod`) instead of a literal, so the three cannot drift.
-R2. `k8s.io/api`, `k8s.io/apimachinery` and `k8s.io/client-go` move from v0.32.13 to the latest v0.37.x one minor at a time, one commit per rung, with `go vet ./...` and `go test ./... -race` green at every rung.
-R3. Every other module with a reachable vulnerability — at least `golang.org/x/net` and `github.com/moby/spdystream` — moves to a fixed version, `go mod tidy` leaves `go.mod`/`go.sum` clean, and CI's `go` job fails when it would not (`go mod tidy -diff`).
-R4. `govulncheck ./...` reports zero reachable vulnerabilities at the PR head.
-R5. `ci.yml` gains a `govulncheck` job that fails the workflow on any reachable vulnerability, with a pinned govulncheck version; it runs on every pull request and push the workflow already covers, under the same CI-authority gate as the existing jobs.
-R6. The same workflow also runs weekly against `main` (`schedule`) and on demand (`workflow_dispatch`, so the scheduled path can be exercised without waiting); when a scheduled `govulncheck` run fails on GitHub, a schedule-only job opens — or comments on, if one is already open — a `govulncheck: reachable vulnerability on main` issue when the scan found a vulnerability (govulncheck exit 3), or a `govulncheck: scheduled scan failed on main` issue when the job failed otherwise, so a newly published advisory surfaces without anyone opening a PR and a broken scan is never reported as a vulnerability. Only that job holds `issues: write`.
-R7. `golangci-lint` is pinned to a release that supports Go 1.27, and the lint step passes.
-R8. A `renovate.json` at the repo root configures Renovate for gomod (with `go mod tidy` after updates), npm under `web/`, both Dockerfiles, and GitHub Actions, plus regex managers for the pinned pip packages in `test/e2e/Dockerfile`, the pinned govulncheck version and the pinned golangci-lint version in `ci.yml`; weekly schedule, a dependency dashboard, automerge off, and groups for `k8s.io/*`, `golang.org/x/*`, `@xterm/*`, GitHub Actions, and a `go toolchain` group that moves go.mod's `go`/`toolchain` lines, the Dockerfile's `golang` image and golangci-lint together.
-R9. The gateway's behaviour is unchanged: PR CI builds the image (build only, no push), and attaching to a pod through the deployed gateway works on the bumped client-go.
-R10. Nothing outside Go, its modules and golangci-lint is bumped by hand in this PR — Node, action majors, esbuild, xterm and the e2e pip pins are left for Renovate's first PRs.
-R11. The CI test step and `make test` both report per-package test coverage (`-cover`), the baseline #32 asks to print.
+| ID | Requirement |
+|----|-------------|
+| R1 | `go.mod` declares `go 1.27.0` and `toolchain go1.27.4`; the Dockerfile build stage uses `golang:1.27-alpine`; `ci.yml` reads the Go version from `go.mod` (`go-version-file: go.mod`) instead of a literal, so the three cannot drift. |
+| R2 | `k8s.io/api`, `k8s.io/apimachinery` and `k8s.io/client-go` move from v0.32.13 to the latest v0.37.x one minor at a time, one commit per rung, with `go vet ./...` and `go test ./... -race` green at every rung. |
+| R3 | Every other module with a reachable vulnerability — at least `golang.org/x/net` and `github.com/moby/spdystream` — moves to a fixed version, `go mod tidy` leaves `go.mod`/`go.sum` clean, and CI's `go` job fails when it would not (`go mod tidy -diff`). |
+| R4 | `govulncheck ./...` reports zero reachable vulnerabilities at the PR head. |
+| R5 | `ci.yml` gains a `govulncheck` job that fails the workflow on any reachable vulnerability, with a pinned govulncheck version; it runs on every pull request and push the workflow already covers, under the same CI-authority gate as the existing jobs. |
+| R6 | The same workflow also runs weekly against `main` (`schedule`) and on demand (`workflow_dispatch`, so the scheduled path can be exercised without waiting); when a scheduled `govulncheck` run fails on GitHub, a schedule-only job opens — or comments on, if one is already open — a `govulncheck: reachable vulnerability on main` issue when the scan found a vulnerability (govulncheck exit 3), or a `govulncheck: scheduled scan failed on main` issue when the job failed otherwise, so a newly published advisory surfaces without anyone opening a PR and a broken scan is never reported as a vulnerability. Only that job holds `issues: write`. |
+| R7 | `golangci-lint` is pinned to a release that supports Go 1.27, and the lint step passes. |
+| R8 | A `renovate.json` at the repo root configures Renovate for gomod (with `go mod tidy` after updates), npm under `web/`, both Dockerfiles, and GitHub Actions, plus regex managers for the pinned pip packages in `test/e2e/Dockerfile`, the pinned govulncheck version and the pinned golangci-lint version in `ci.yml`; weekly schedule, a dependency dashboard, automerge off, and groups for `k8s.io/*`, `golang.org/x/*`, `@xterm/*`, GitHub Actions, and a `go toolchain` group that moves go.mod's `go`/`toolchain` lines, the Dockerfile's `golang` image and golangci-lint together. |
+| R9 | The gateway's behaviour is unchanged: PR CI builds the image (build only, no push), and attaching to a pod through the deployed gateway works on the bumped client-go. |
+| R10 | Nothing outside Go, its modules and golangci-lint is bumped by hand in this PR — Node, action majors, esbuild, xterm and the e2e pip pins are left for Renovate's first PRs. |
+| R11 | The CI test step and `make test` both report per-package test coverage (`-cover`), the baseline #32 asks to print. |
 
 ## Design
 
