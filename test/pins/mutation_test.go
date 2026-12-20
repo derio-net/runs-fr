@@ -49,19 +49,24 @@ func (m mutation) apply(t *testing.T, files map[string]string) map[string][]stri
 
 func TestPinProblemsCatchDrift(t *testing.T) {
 	live := liveFiles(t)
+	goDir, toolchain, err := parseGoMod(goModPath, strings.Split(live[goModPath], "\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	directives := goDir.text + "\n\n" + toolchain.text
 	cases := []mutation{
-		{name: "go directive moves a minor alone", file: goModPath, old: "go 1.27.0", new: "go 1.28.0"},
-		{name: "toolchain moves a minor alone", file: goModPath, old: "toolchain go1.27.4", new: "toolchain go1.28.1"},
-		{name: "rc toolchain on a newer minor", file: goModPath, old: "toolchain go1.27.4", new: "toolchain go1.28rc1"},
-		{name: "commented toolchain on a newer minor", file: goModPath, old: "toolchain go1.27.4", new: "toolchain go1.28.1 // pinned"},
-		{name: "unparsable toolchain line", file: goModPath, old: "toolchain go1.27.4", new: "toolchain  go1.28.1-custom"},
+		{name: "go directive moves a minor alone", file: goModPath, old: goDir.text, new: "go 1.28.0"},
+		{name: "toolchain moves a minor alone", file: goModPath, old: toolchain.text, new: "toolchain go1.28.1"},
+		{name: "rc toolchain on a newer minor", file: goModPath, old: toolchain.text, new: "toolchain go1.28rc1"},
+		{name: "commented toolchain on a newer minor", file: goModPath, old: toolchain.text, new: "toolchain go1.28.1 // pinned"},
+		{name: "unparsable toolchain line", file: goModPath, old: toolchain.text, new: "toolchain  go1.28.1-custom"},
 		{name: "Dockerfile stage on another minor", file: dockerfilePath, old: "golang:1.27-alpine", new: "golang:1.26-alpine"},
 		{name: "literal go-version in ci.yml", file: ciPath, old: "go-version-file: go.mod", new: `go-version: "1.27"`},
 		{name: "go-version-file commented out", file: ciPath, old: "go-version-file: go.mod", new: "# go-version-file: go.mod"},
-		{name: "go.mod below the supported floor", file: goModPath, old: "go 1.27.0\n\ntoolchain go1.27.4", new: "go 1.26.0\n\ntoolchain go1.26.9"},
+		{name: "go.mod below the supported floor", file: goModPath, old: directives, new: "go 1.26.0\n\ntoolchain go1.26.9"},
 
-		{name: "toolchain line dropped (equals go)", file: goModPath, old: "go 1.27.0\n\ntoolchain go1.27.4", new: "go 1.27.4", ok: true},
-		{name: "toolchain patch with trailing comment", file: goModPath, old: "toolchain go1.27.4", new: "toolchain go1.27.5 // security", ok: true},
+		{name: "toolchain line dropped (equals go)", file: goModPath, old: directives, new: "go " + toolchain.ver, ok: true},
+		{name: "toolchain patch with trailing comment", file: goModPath, old: toolchain.text, new: "toolchain go1.27.6 // security", ok: true},
 		{name: "digest-pinned golang stage", file: dockerfilePath, old: "golang:1.27-alpine", new: "golang:1.27-alpine@sha256:" + strings.Repeat("ab", 32), ok: true},
 		{name: "digest-pinned setup-go", file: ciPath, old: "uses: actions/setup-go@v5", new: "uses: actions/setup-go@" + strings.Repeat("c", 40) + " # v5.6.0", ok: true},
 	}

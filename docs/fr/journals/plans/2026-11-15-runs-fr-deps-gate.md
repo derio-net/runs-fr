@@ -1,4 +1,4 @@
-<!-- fr:journal-schema=4 -->
+<!-- fr:journal-schema=6 -->
 # Journal: 2026-11-15-runs-fr-deps-gate
 
 <!-- fr:journal kind=lens scope=plan id=lens-security-1 created=2026-11-15T07:12:01+00:00 lens=security step=plan -->
