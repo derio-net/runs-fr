@@ -3,7 +3,8 @@ name: ci
 on:
   push:
     # sync-* branches exist only on the Gitea mirror (re-run triggers).
-    branches: [main, 'sync-pr-**', 'sync-rerun-**']
+    # fr-queue/**: the merge queue tests each combination there before it lands
+    branches: [main, 'sync-pr-**', 'sync-rerun-**', 'fr-queue/**']
   pull_request:
   # Weekly run on main, so a newly published advisory (govulncheck) or a
   # changed environment surfaces without anyone opening a PR. Neither trigger
